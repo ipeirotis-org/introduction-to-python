@@ -1,19 +1,6 @@
-# For enabling the Solution extension
-jupyter_contrib_nbextensions
-
-# We use these packages for the in-class exercise
-jellyfish
-ngram
-
-# Used in notebook Z 
-numpy
-matplotlib
-
-# Used for code-prettify extension
-yapf
-black
-
-# To remove the output from the notebooks
-nbstripout
-setuptools>=65.5.1 # not directly required, pinned by Snyk to avoid a vulnerability
-mistune>=2.0.3 # not directly required, pinned by Snyk to avoid a vulnerability
+# Course packages shared by Binder and notebook validation.
+# Binder provides the Jupyter frontend and kernel itself.
+jellyfish>=1.1,<2
+ngram>=4,<5
+numpy>=2,<3
+matplotlib>=3.9,<4

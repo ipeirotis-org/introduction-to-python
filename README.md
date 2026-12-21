@@ -1,6 +1,6 @@
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ipeirotis/introduction-to-python/blob/master/)
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ipeirotis/introduction-to-python/master)
-[![Build Status](https://github.com/ipeirotis/introduction-to-python/workflows/Check%20that%20all%20notebooks%20work/badge.svg)](https://github.com/ipeirotis/introduction-to-python/actions?query=branch%3Amaster)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ipeirotis-org/introduction-to-python/blob/master/)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ipeirotis-org/introduction-to-python/master)
+[![Build Status](https://github.com/ipeirotis-org/introduction-to-python/workflows/Check%20that%20all%20notebooks%20work/badge.svg)](https://github.com/ipeirotis-org/introduction-to-python/actions?query=branch%3Amaster)
 
 # Introduction to Python for Data Science
 
@@ -9,9 +9,33 @@ This is a set of notes used for teaching Python to students that have never used
 ## Notes
 
 * The notes are in the form of iPython notebooks and are stored under the `/notes` folder.
-* You can [open the notes in Google Colab](https://colab.research.google.com/github/ipeirotis/introduction-to-python/blob/master/). With Google Colab, you can save your work in your Google Drive. 
-* If you do not want to use Google Colab, you can [launch the notes in Binder](https://mybinder.org/v2/gh/ipeirotis/introduction-to-python/master), which is a temporary Jupyter server launched on-demand. Note that the Binder server will shutdown after a period of idleness. If you want to save your work, and you should save the notes locally to your computer.
+* You can [open the notes in Google Colab](https://colab.research.google.com/github/ipeirotis-org/introduction-to-python/blob/master/). With Google Colab, you can save your work in your Google Drive.
+* If you do not want to use Google Colab, you can [launch the notes in Binder](https://mybinder.org/v2/gh/ipeirotis-org/introduction-to-python/master), which is a temporary Jupyter server launched on-demand. Binder uses Python 3.12 and installs the course packages automatically. The modern Jupyter interface does not support the old Exercise2 solution-hiding extension; solutions are available in the notebooks rather than hidden by that extension. Save your work locally before the server shuts down after inactivity.
 
+
+## Notebook validation (instructors and contributors)
+
+The GitHub Actions workflow lints and executes every notebook on Python 3.12 and
+3.13. It uses a fresh kernel and a disposable copy of the notes and data for each
+notebook, so generated files and outputs do not modify the repository. Cells
+tagged `raises-exception` are deliberate error demonstrations; they must raise an
+exception. Other execution errors fail validation.
+
+To run the same checks locally from the repository root:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r .github/requirements-ci.txt
+python -m pip check
+python -m unittest discover -s binder -p 'test_validation.py'
+python binder/test_notebooks.py notes
+```
+
+The headless test dependencies are separate from Binder's course dependencies.
+Colab supplies its own Python/Jupyter runtime; the in-class exercise installs
+its additional packages only if missing, and the file lessons use the checkout
+data when available or fetch it from GitHub.
 
 ## Videos
 
